@@ -61,7 +61,7 @@
     }
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "test:dsh": "node scripts/smoke-dsh.mjs",
     "pack:check": "node scripts/check-pack.mjs",
     "title": "node scripts/check-title.mjs",
