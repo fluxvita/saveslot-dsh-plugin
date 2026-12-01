@@ -1,0 +1,8 @@
+# The dev dependency @deepseek-ai/dsh brings packages with install scripts (native modules for its
+# terminal and subprocess features). The checks only run `dsh plugin add` and `--dump-config`,
+# which need none of them, so their scripts stay off.
+allowBuilds:
+  "@deepseek-ai/dsh-subprocess-local": false
+  koffi: false
+  node-pty: false
+  protobufjs: false
