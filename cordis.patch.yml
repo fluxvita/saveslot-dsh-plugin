@@ -1,0 +1,19 @@
+# The SaveSlot MCP server, and a skill that tells the model when to use it.
+# The token is the credential SAVESLOT_TOKEN: DSH's settings, ~/.dsh/.env or the environment.
+# Profiles without a credentials provider (headless) read the environment variable SAVESLOT_TOKEN.
+# SAVESLOT_MCP_URL points it at a self-hosted server.
+- insert:
+    - id: saveslot-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: saveslot
+        transport: streamable-http
+        url: !!js process.env.SAVESLOT_MCP_URL || 'https://api.saveslot.ai/mcp'
+        headers:
+          Authorization: !!js >-
+            ctx.get('credentials') ? 'Bearer ${credential:SAVESLOT_TOKEN}'
+            : 'Bearer ' + (process.env.SAVESLOT_TOKEN ?? '')
+        expandTemplates: !!js ctx.get('credentials') !== undefined
+        startupTimeoutMs: 20000
+    - id: saveslot-skill
+      name: '@fluxvita/saveslot-dsh-plugin'

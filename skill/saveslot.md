@@ -1,0 +1,49 @@
+---
+name: saveslot
+description: The user's SaveSlot, their long-term record of structured things that change over time, shared by every agent they use. Use it to read, record and correct what they track, and to set up the connection.
+---
+
+# SaveSlot
+
+SaveSlot keeps the user's own records: the things that change over time and that they track, in tables they chose, each value with its sources and history. Every agent the user connects (DSH, ChatGPT, Claude, Codex and others) reads and writes the same copy, so what one agent records, the next one can answer from.
+
+The tools are `mcp__saveslot__saveslot_*`. The server's own instructions, in your system prompt, say how to read and write correctly; follow them. This skill says when SaveSlot is the right place, and how to connect it.
+
+## When to use it
+
+SaveSlot fits any structured fact about the user's life or work that they would want to look up, total, compare or keep correct later. For example:
+
+- money: expenses, income, budgets, subscriptions, bills, savings goals
+- body and health: workouts, weight and other measurements, meals, sleep, medication schedules
+- work and projects: tasks and their status, decisions, deadlines, project progress, clients, orders
+- home and family: schedules, school notices, chores, inventories, maintenance, purchases to make
+- anything else the user already has a table for (see `saveslot_catalog`)
+
+Use it when:
+
+1. **The user asks about their own records, numbers, progress or past** ("how much did I spend on food this month", "when did I last run", "what is still open on project X"). Read the relevant tables and answer from the records you find.
+2. **The user tells you a new fact of a kind they track** ("lunch was 38 yuan", "did 5×5 squats at 80 kg", "the contract is signed"), and one of their tables fits it. Record it as the server instructions say, and say in your reply what you recorded.
+3. **The user asks you to record, correct or delete something**, or says something was recorded wrongly.
+4. **The user wants to start tracking something new** that no table fits. Draft a slot (tables, fields, units), show it, and create it only after they agree.
+5. **You are about to plan, summarise or advise from the user's own data** (a weekly review, a budget check, a training plan). Read the relevant tables first, so the plan rests on their records.
+
+Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. Do not record what you only inferred and the user did not say. If you are unsure whether they want something recorded, ask.
+
+## When the tools are missing or fail
+
+If no `mcp__saveslot__` tools are listed, or calls fail with an authorization error, the connection is not set up. Tell the user, and offer these steps (they run them; do not run login commands for them):
+
+1. Install the SaveSlot command line and sign in:
+   ```sh
+   npm install -g @fluxvita/saveslot
+   saveslot login --profile cloud
+   ```
+2. Issue a token for DSH:
+   ```sh
+   saveslot connect http --profile cloud --name DSH
+   ```
+3. Save the token as the DSH credential `SAVESLOT_TOKEN`, in DSH's settings, or as a line `SAVESLOT_TOKEN=<token>` in `~/.dsh/.env`. DSH reconnects by itself once the credential is there. The headless profile has no credentials store: export `SAVESLOT_TOKEN` in the environment that starts it.
+
+A self-hosted SaveSlot server: set `SAVESLOT_MCP_URL` to its `/mcp` address before starting DSH, and issue the token with that server's profile.
+
+The user can see and revoke this connection on the Agents page at https://app.saveslot.ai.

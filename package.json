@@ -1,0 +1,71 @@
+{
+  "name": "@fluxvita/saveslot-dsh-plugin",
+  "version": "0.1.0",
+  "description": "Connect DSH to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "saveslot",
+    "mcp",
+    "memory",
+    "personal-data"
+  ],
+  "homepage": "https://github.com/fluxvita/saveslot-dsh-plugin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluxvita/saveslot-dsh-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fluxvita/saveslot-dsh-plugin/issues",
+    "email": "support@saveslot.ai"
+  },
+  "license": "Apache-2.0",
+  "author": "FluxVita",
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "skill",
+    "locale",
+    "docs",
+    "README.zh.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=24.22.1",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill": ">=0.2.0-0 <0.3.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "test:dsh": "node scripts/smoke-dsh.mjs",
+    "pack:check": "node scripts/check-pack.mjs",
+    "title": "node scripts/check-title.mjs",
+    "dco": "node scripts/check-dco.mjs",
+    "check": "pnpm test && pnpm pack:check && pnpm test:dsh"
+  }
+}
