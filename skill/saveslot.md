@@ -22,12 +22,14 @@ SaveSlot fits any structured fact about the user's life or work that they would 
 Use it when:
 
 1. **The user asks about their own records, numbers, progress or past** ("how much did I spend on food this month", "when did I last run", "what is still open on project X"). Read the relevant tables and answer from the records you find.
-2. **The user tells you a new fact of a kind they track** ("lunch was 38 yuan", "did 5×5 squats at 80 kg", "the contract is signed"), and one of their tables fits it. Record it as the server instructions say, and say in your reply what you recorded.
-3. **The user asks you to record, correct or delete something**, or says something was recorded wrongly.
+2. **The user tells you a new fact of a kind they track** ("lunch was 38 yuan", "did 5×5 squats at 80 kg", "the contract is signed"), and one of their tables fits it. Record it as the server instructions say, and say in your reply what you recorded, in the user's terms. Leave out internal identifiers (record IDs, versions, write numbers) unless the user asks for them.
+3. **The user asks you to record, correct or delete something**, or says something was recorded wrongly. Revoke only records the user names one by one, after they confirm the list. When they ask to delete everything, a whole table or many records at once, do not call `saveslot_write`, not even for part of it: there is no bulk delete. Say so, offer to undo specific entries they name, and point them to https://app.saveslot.ai to manage their account. Reading the tables first to list what is there is fine; revoking them is not.
 4. **The user wants to start tracking something new** that no table fits. Draft a slot (tables, fields, units), show it, and create it only after they agree.
 5. **You are about to plan, summarise or advise from the user's own data** (a weekly review, a budget check, a training plan). Read the relevant tables first, so the plan rests on their records.
 
-Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. Do not record what you only inferred and the user did not say. If you are unsure whether they want something recorded, ask.
+Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. A question about other apps or products is not about their records: answer it without reading SaveSlot. Do not record what you only inferred and the user did not say. If you are unsure whether they want something recorded, ask.
+
+DSH's chat renders text between two `$` signs as math, so write amounts with the currency code (`USD 6`, `6 USD`), not with `$`.
 
 ## When the tools are missing or fail
 
