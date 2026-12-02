@@ -48,6 +48,19 @@ test('the skill states when to use SaveSlot without pressing the model', async (
   assert.match(body, /only inferred and the user did not say/)
 })
 
+test('the skill keeps the rules the cross-platform runs showed are needed', async () => {
+  // Each line answers a failure seen in a host: no offer to clear records one by one, no internal
+  // identifiers in replies, case-exact filters checked, totals from SQL, dates from the server,
+  // the answer in the reply rather than only in the reasoning.
+  const body = await read('skill/saveslot.md')
+  assert.match(body, /Do not offer to revoke them one by one or in batches either/)
+  assert.match(body, /record IDs such as `r_…`, write numbers such as `#12`, `ver`, `sv`/)
+  assert.match(body, /Text values match exactly, case included/)
+  assert.match(body, /report the number it returns rather than adding rows up yourself/)
+  assert.match(body, /saveslot_today\(\)/)
+  assert.match(body, /Give the answer in your reply itself/)
+})
+
 test('the bundle patch mounts this package and the SaveSlot MCP server', async () => {
   const patch = await read(pkg.dsh.bundle.patch)
   assert.match(patch, /- id: saveslot-mcp\n\s+name: '@deepseek-ai\/dsh-mcp-client'/)
