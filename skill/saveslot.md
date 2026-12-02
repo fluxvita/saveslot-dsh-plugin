@@ -27,7 +27,9 @@ Use it when:
 4. **The user wants to start tracking something new** that no table fits. Draft a slot (tables, fields, units), show it, and create it only after they agree.
 5. **You are about to plan, summarise or advise from the user's own data** (a weekly review, a budget check, a training plan). Read the relevant tables first, so the plan rests on their records.
 
-Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. Do not record what you only inferred and the user did not say. If you are unsure whether they want something recorded, ask.
+Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. A question about other apps or products is not about their records: answer it without reading SaveSlot. Do not record what you only inferred and the user did not say. If you are unsure whether they want something recorded, ask.
+
+DSH's chat renders text between two `$` signs as math, so write amounts with the currency code (`USD 6`, `6 USD`), not with `$`.
 
 ## When the tools are missing or fail
 
