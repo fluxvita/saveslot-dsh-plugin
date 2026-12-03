@@ -26,7 +26,7 @@ If these tools are missing, the connection is not set up: the `saveslot` skill s
 ## Output
 
 - A one-line headline with the main number for the period.
-- Each table's figures with the period and the comparison: "Food: CNY 1,240 this month, 180 over the 1,060 budget; last month 1,010."
+- Each table's figures with the period and the comparison: "Food: 1,240 this month, 180 over the 1,060 budget; last month 1,010."
 - What the records do not cover.
 - The suggestions.
 
