@@ -1,45 +1,60 @@
 /**
- * The bundled `saveslot` skill: when the model should read and write the user's SaveSlot,
- * and how to connect it. The MCP server itself is the `saveslot-mcp` row of cordis.patch.yml.
+ * The bundled skills: `saveslot` (when the model should read and write the user's SaveSlot, and how
+ * to connect it), `start-tracking` (set up a new kind of record) and `progress-review` (a review or
+ * plan built on the records). Each is one file in skill/, its name and description in its front
+ * matter. The MCP server itself is the `saveslot-mcp` row of cordis.patch.yml.
  */
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { BUNDLED_SKILL_RANK } from '@deepseek-ai/dsh-skill'
 
 const PROVIDER_NAME = 'saveslot'
-const BODY_URL = new URL('./skill/saveslot.md', import.meta.url)
-const RESOURCE_BASE = { kind: 'directory', path: fileURLToPath(new URL('./skill/', import.meta.url)) }
+const SKILL_DIR = new URL('./skill/', import.meta.url)
+const SKILL_NAMES = ['saveslot', 'start-tracking', 'progress-review']
+const RESOURCE_BASE = { kind: 'directory', path: fileURLToPath(SKILL_DIR) }
+const INVOCATION = { modelInvocable: true, userInvocable: true }
 
-const CANDIDATE = {
-  name: 'saveslot',
-  description:
-    "The user's SaveSlot: their long-term record of things that change over time and that they track " +
-    '(spending, budgets, workouts, body measurements, meals, sleep, habits, projects, tasks, plans, ' +
-    'subscriptions, inventories and other structured data), shared by every agent they use, each value ' +
-    'with its sources and history. Use it when the user asks about their own records, numbers, progress ' +
-    'or past; tells you a new fact of a kind they track (an expense, a workout, a weight, a task done); ' +
-    'asks you to record, correct or delete something; or wants to start tracking something. Also use it ' +
-    'to set up the connection when the mcp__saveslot__ tools are missing or fail to authenticate.',
-  invocation: { modelInvocable: true, userInvocable: true },
-  provider: PROVIDER_NAME,
-  source: 'bundled',
-  resourceBase: RESOURCE_BASE,
-  rank: BUNDLED_SKILL_RANK,
-  locator: BODY_URL,
+/** The `name` and `description` lines of a skill file's front matter. */
+export function frontMatter(content) {
+  const block = /^---\n([\s\S]*?)\n---\n/.exec(content)
+  if (!block) throw new Error('A skill file starts with a front matter block.')
+  const fields = {}
+  for (const line of block[1].split('\n')) {
+    const match = /^(\w+): (.+)$/.exec(line)
+    if (match) fields[match[1]] = match[2]
+  }
+  return { name: fields.name, description: fields.description }
+}
+
+async function candidate(fileName) {
+  const locator = new URL(`${fileName}.md`, SKILL_DIR)
+  const { name, description } = frontMatter(await readFile(locator, 'utf8'))
+  return {
+    name,
+    description,
+    invocation: INVOCATION,
+    provider: PROVIDER_NAME,
+    source: 'bundled',
+    resourceBase: RESOURCE_BASE,
+    rank: BUNDLED_SKILL_RANK,
+    locator,
+  }
 }
 
 const provider = {
   name: PROVIDER_NAME,
-  list: () => Promise.resolve([CANDIDATE]),
-  async get() {
+  list: () => Promise.all(SKILL_NAMES.map(candidate)),
+  async get(selected) {
+    const content = await readFile(selected.locator, 'utf8')
+    const { name, description } = frontMatter(content)
     return {
-      name: CANDIDATE.name,
-      description: CANDIDATE.description,
-      invocation: CANDIDATE.invocation,
-      provider: CANDIDATE.provider,
-      source: CANDIDATE.source,
+      name,
+      description,
+      invocation: INVOCATION,
+      provider: PROVIDER_NAME,
+      source: 'bundled',
       resourceBase: RESOURCE_BASE,
-      content: await readFile(BODY_URL, 'utf8'),
+      content,
     }
   },
 }

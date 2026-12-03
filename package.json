@@ -1,6 +1,6 @@
 {
   "name": "@fluxvita/saveslot-dsh-plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Connect DSH to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
   "keywords": [
     "dsh-plugin",
@@ -20,7 +20,7 @@
     "email": "support@saveslot.ai"
   },
   "license": "Apache-2.0",
-  "author": "FluxVita",
+  "author": "Fluxvita Corporation",
   "icon": "./icon.svg",
   "type": "module",
   "main": "index.js",

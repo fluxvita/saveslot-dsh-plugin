@@ -4,17 +4,37 @@
 
 Connects [DSH](https://github.com/deepseek-ai/deepseek-harness) to [SaveSlot](https://saveslot.ai): the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use, each value with its sources and history.
 
-The plugin adds two things to a DSH profile:
+Ask about your own numbers and progress, get reviews and plans built on your own data, record what you did, and start tracking something new, all in plain language.
+
+## What you can do
+
+- Ask about your own records: "what did I spend on food this month?", "when did I last run?".
+- Get a review or a plan built on them: a monthly spending review against your budget, a training plan from last month's workouts.
+- Record, correct or undo entries by saying what happened.
+- Start tracking something new: DSH drafts the tables and fields, and creates them once you agree.
+
+Example prompts:
+
+- "How much did I spend on eating out this month, and how does that compare with last month?"
+- "Did 5×5 squats at 80 kg today."
+- "Give me a weekly review of my training."
+- "I want to start tracking my blood pressure."
+- "The 38 for lunch yesterday was wrong, it was 42."
+
+## What the plugin adds
 
 - the SaveSlot MCP server (`https://api.saveslot.ai/mcp`), whose tools appear as `mcp__saveslot__saveslot_*`;
-- a `saveslot` skill that tells the model when to read and record, and how to set up the connection.
+- a `saveslot` skill that tells the model when to read and record, and how to set up the connection;
+- a `start-tracking` skill that sets up a new kind of record with your agreement, and a `progress-review` skill that builds a review or plan on your records, only reading.
 
-This is a community plugin by FluxVita, not made or endorsed by DeepSeek.
+You need a SaveSlot account (free at https://saveslot.ai) or your own SaveSlot server.
+
+This is a community plugin by Fluxvita Corporation, not made or endorsed by DeepSeek.
 
 ## Install
 
 ```sh
-dsh plugin --profile web add @fluxvita/saveslot-dsh-plugin
+dsh plugin --profile web add github:fluxvita/saveslot-dsh-plugin
 ```
 
 Use the profile you start DSH with (`web`, `tui`, …).
@@ -43,13 +63,25 @@ Set `SAVESLOT_MCP_URL` to your server's `/mcp` address before starting DSH, and 
 
 DSH 0.2.x. A SaveSlot account at https://saveslot.ai, or your own SaveSlot server.
 
+## What DSH does with your records
+
+- **Reads** them when you ask about your own numbers, progress or past, or want a plan or summary built on them.
+- **Records** what you ask it to record or correct, and a new fact you mention that fits one of your tables ("lunch was 38"); its reply says in one line what it recorded, so you can have it changed or undone.
+- **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
+- **Creates new tables** only after you agree to the draft it shows you.
+- **In group chats**, channels, meetings and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there.
+- There is no bulk delete: it undoes only entries you name. To clear a table or your whole account, use https://app.saveslot.ai.
+
 ## Privacy
 
-The plugin sends nothing anywhere by itself. DSH calls the SaveSlot server only when the model uses a SaveSlot tool, with your token. See https://saveslot.ai/privacy.
+The plugin sends nothing anywhere by itself. DSH calls the SaveSlot server only when the model uses a SaveSlot tool, with your token.
+
+- Privacy policy: https://saveslot.ai/privacy
+- Terms: https://saveslot.ai/terms
 
 ## Support
 
-support@saveslot.ai
+support@saveslot.ai, or https://saveslot.ai/support.
 
 ## License
 

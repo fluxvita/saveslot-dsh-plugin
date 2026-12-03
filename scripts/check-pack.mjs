@@ -12,6 +12,8 @@ const required = [
   'cordis.patch.yml',
   'icon.svg',
   'skill/saveslot.md',
+  'skill/start-tracking.md',
+  'skill/progress-review.md',
   'locale/en.json',
   'locale/zh.json',
   'docs/DETAIL.md',
