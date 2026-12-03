@@ -4,17 +4,37 @@
 
 把 [DSH](https://github.com/deepseek-ai/deepseek-harness) 接到 [SaveSlot](https://saveslot.ai)：你长期记录的开销、训练、预算、进度和其他想跟踪的事，所有 Agent 共用一份，每个值都带来源和历史。
 
-插件给 DSH 的 profile 加两样东西：
+用平常说话的方式问自己的数字和进度、根据自己的数据做回顾和计划、记下做过的事、开始记录一类新的事。
+
+## 能做什么
+
+- 问自己的记录：「这个月吃饭花了多少？」「我上次跑步是哪天？」
+- 根据记录做回顾或计划：对照预算的月度开销回顾、根据上个月训练排的训练计划。
+- 说一句发生了什么，就能记下、更正或撤销一条记录。
+- 开始记录新的事：DSH 先拟好表和字段，你同意了再建。
+
+示例提问：
+
+- 「这个月在外面吃饭花了多少？和上个月比呢？」
+- 「今天深蹲 5×5，80 公斤。」
+- 「给我做个这周的训练回顾。」
+- 「我想开始记血压。」
+- 「昨天午饭记的 38 不对，是 42。」
+
+## 插件加了什么
 
 - SaveSlot 的 MCP 服务（`https://api.saveslot.ai/mcp`），工具名为 `mcp__saveslot__saveslot_*`；
-- 一个 `saveslot` 技能，告诉模型什么时候查、什么时候记，以及怎么接上。
+- 一个 `saveslot` 技能，告诉模型什么时候查、什么时候记，以及怎么接上；
+- 一个 `start-tracking` 技能，经你同意后开始记录一类新的事；一个 `progress-review` 技能，根据你的记录做回顾或计划，只读不改。
 
-这是 FluxVita 做的社区插件，不是 DeepSeek 官方出品，也不代表 DeepSeek 的认可。
+需要一个 SaveSlot 账号（在 https://saveslot.ai 免费注册），或你自己部署的 SaveSlot 服务器。
+
+这是 Fluxvita Corporation 做的社区插件，不是 DeepSeek 官方出品，也不代表 DeepSeek 的认可。
 
 ## 安装
 
 ```sh
-dsh plugin --profile web add @fluxvita/saveslot-dsh-plugin
+dsh plugin --profile web add github:fluxvita/saveslot-dsh-plugin
 ```
 
 把 `web` 换成你启动 DSH 用的 profile（`web`、`tui` 等）。
@@ -43,13 +63,25 @@ saveslot connect http --profile cloud --name DSH
 
 DSH 0.2.x；一个 https://saveslot.ai 账号，或你自己部署的 SaveSlot 服务器。
 
+## DSH 会怎么用你的记录
+
+- **查**：你问到自己的数字、进度或过去的事，或者要根据这些数据做计划、总结时，它去读你的记录。
+- **记**：你让它记下或更正的，它直接记；你提到一条属于已有表的新数据（「午饭 38」），它也直接记，并在回复里用一句话说明记了什么，方便你改或撤销。
+- **不记**：你只是在问、在假设、在闲聊，或者是它推断出来、你没说出口的，都不记。
+- **建表**：只有你同意它拟好的表，才会新建。
+- **群聊**：在群聊、频道、会议等别人也能看到回复的地方，只有你在那里要求时它才用 SaveSlot。
+- 没有批量删除：它只撤销你点名的记录。要清空一张表或整个账号，去 https://app.saveslot.ai 。
+
 ## 隐私
 
-插件自己不往外发任何数据。只有模型调用 SaveSlot 工具时，DSH 才带着你的令牌请求 SaveSlot 服务器。详见 https://saveslot.ai/privacy 。
+插件自己不往外发任何数据。只有模型调用 SaveSlot 工具时，DSH 才带着你的令牌请求 SaveSlot 服务器。
+
+- 隐私政策：https://saveslot.ai/privacy
+- 服务条款：https://saveslot.ai/terms
 
 ## 支持
 
-support@saveslot.ai
+support@saveslot.ai ，或 https://saveslot.ai/support 。
 
 ## 许可证
 
