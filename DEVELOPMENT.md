@@ -57,4 +57,6 @@ To override a setting of the bundle in one profile, add an item with the row's `
 
 ## Releasing
 
-Maintainers only. Bump `version` in `package.json` and add its entry to `CHANGELOG.md` in a pull request. After it is merged, run the **release** workflow on `main` with the input `publish`; it waits for an approval in the `npm-publish` environment, publishes with provenance, and drafts the GitHub release.
+Maintainers only. Bump `version` in `package.json` and add its entry to `CHANGELOG.md` in a pull request. After it is merged, run the **release** workflow on `main` with the input `publish`; it waits for an approval in the `npm-publish` environment (required reviewer: Aiden; only `main` may deploy to it), publishes through npm trusted publishing with provenance, and drafts the GitHub release.
+
+No npm token is stored in the repository: npm trusted publishing trades the job's OIDC token for a short-lived token of this package. It is set up once on npmjs.com, in the package's settings under **Trusted publisher**: GitHub Actions, organization `fluxvita`, repository `saveslot-dsh-plugin`, workflow `release.yml`, environment `npm-publish`. A trusted publisher can only be added to a package that exists, so the first version (0.3.0) is published by hand by an owner of the `@fluxvita` scope: `pnpm install --frozen-lockfile && pnpm check && npm publish --access public` on `main` at `v0.3.0`.

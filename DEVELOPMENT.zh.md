@@ -57,4 +57,6 @@ dsh --profile web --dump-config   # 能看到 # == @fluxvita/saveslot-dsh-plugin
 
 ## 发布
 
-仅限维护者。在拉取请求里改 `package.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版。合并后在 `main` 上运行 **release** 工作流，输入 `publish`；它会等 `npm-publish` 环境的审批，带来源证明发布，并起草 GitHub release。
+仅限维护者。在拉取请求里改 `package.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版。合并后在 `main` 上运行 **release** 工作流，输入 `publish`；它会等 `npm-publish` 环境的审批（审批人 Aiden，只允许 `main` 发布），通过 npm 可信发布带来源证明发布，并起草 GitHub release。
+
+仓库里不存任何 npm 令牌：npm 可信发布用任务的 OIDC 令牌换一个只对这个包有效的短期令牌。只需在 npmjs.com 上配一次，在包设置的 **Trusted publisher** 里填：GitHub Actions，组织 `fluxvita`，仓库 `saveslot-dsh-plugin`，工作流 `release.yml`，环境 `npm-publish`。可信发布只能加在已存在的包上，所以第一版（0.3.0）由 `@fluxvita` 的所有者手动发布：在 `main` 的 `v0.3.0` 上运行 `pnpm install --frozen-lockfile && pnpm check && npm publish --access public`。
