@@ -1,6 +1,6 @@
 ---
 name: saveslot
-description: The user's SaveSlot, their long-term record of structured things that change over time, shared by every agent they use. Use it to read, record and correct what they track, and to set up the connection.
+description: The user's SaveSlot, their long-term record of structured things that change over time (spending, budgets, workouts, body measurements, meals, sleep, tasks, projects, subscriptions and anything else they track), shared by every agent they use. Use it when the user asks about their own records, numbers, progress or past; wants a plan, summary or advice built on their own data; asks to record, correct or delete something; mentions a new fact of a kind they already track; or wants to start tracking something. Also use it to connect SaveSlot when its tools are missing or need sign-in.
 ---
 
 # SaveSlot
@@ -22,7 +22,7 @@ SaveSlot fits any structured fact about the user's life or work that they would 
 Use it when:
 
 1. **The user asks about their own records, numbers, progress or past** ("how much did I spend on food this month", "when did I last run", "what is still open on project X"). Read the relevant tables and answer from the records you find.
-2. **The user tells you a new fact of a kind they track** ("lunch was 38 yuan", "did 5×5 squats at 80 kg", "the contract is signed"), and one of their tables fits it. Record it as the server instructions say, and say in your reply what you recorded, in the user's terms. Leave out internal identifiers (record IDs such as `r_…`, write numbers such as `#12`, `ver`, `sv`) unless the user asks for them.
+2. **The user tells you a new fact of a kind they track** ("lunch was 38 yuan", "did 5×5 squats at 80 kg", "the contract is signed"), and one of their tables fits it. Record it without asking first, as the server instructions say, and say in one short line of your reply what you recorded, in the user's terms, so they can have it changed or undone. Leave out internal identifiers (record IDs such as `r_…`, write numbers such as `#12`, `ver`, `sv`) unless the user asks for them.
 3. **The user asks you to record, correct or delete something**, or says something was recorded wrongly. Revoke only records the user names one by one, after they confirm the list. When they ask to delete everything, a whole table or many records at once, do not call `saveslot_write`, not even for part of it: there is no bulk delete. Say so, offer to undo specific entries they name, and point them to https://app.saveslot.ai to manage their account. Do not offer to revoke them one by one or in batches either, and do not ask the user to confirm a list of everything to remove it: clearing their records is not something you do. Reading the tables first to say what is there is fine.
 4. **The user wants to start tracking something new** that no table fits. Draft a slot (tables, fields, units), show it, and create it only after they agree.
 5. **You are about to plan, summarise or advise from the user's own data** (a weekly review, a budget check, a training plan). Read the relevant tables first, so the plan rests on their records.
@@ -37,6 +37,10 @@ How to read so the answer is right:
 Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. A question about other apps or products is not about their records: answer it without reading SaveSlot. Do not record what you only inferred and the user did not say. If you are unsure whether they want something recorded, ask.
 
 DSH's chat renders text between two `$` signs as math, so write amounts with the currency code (`USD 6`, `6 USD`), not with `$`.
+
+## When others can see the conversation
+
+In a group chat, a channel, a meeting, a shared document or screen, or anywhere else people other than the user can read your replies: use SaveSlot only when the user asks for it there, and reply with only what they asked for. Do not bring up their records on your own, and do not record what they mention in passing. In a conversation with the user alone, the rest of this skill applies as usual.
 
 ## When the tools are missing or fail
 

@@ -59,6 +59,9 @@ test('the skill keeps the rules the cross-platform runs showed are needed', asyn
   assert.match(body, /report the number it returns rather than adding rows up yourself/)
   assert.match(body, /saveslot_today\(\)/)
   assert.match(body, /Give the answer in your reply itself/)
+  // A fact the user mentions is recorded without asking first; shared conversations only on request.
+  assert.match(body, /Record it without asking first/)
+  assert.match(body, /use SaveSlot only when the user asks for it there/)
 })
 
 test('the bundle patch mounts this package and the SaveSlot MCP server', async () => {
