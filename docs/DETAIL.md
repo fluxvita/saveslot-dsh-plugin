@@ -29,7 +29,7 @@ Example prompts:
 
 You need a SaveSlot account (free at https://saveslot.ai) or your own SaveSlot server.
 
-This is a community plugin by Fluxvita Corporation, not made or endorsed by DeepSeek.
+This is a community plugin by FluxVita Corporation, not made or endorsed by DeepSeek.
 
 ## Install
 
