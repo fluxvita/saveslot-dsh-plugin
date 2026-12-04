@@ -29,7 +29,7 @@
 
 需要一个 SaveSlot 账号（在 https://saveslot.ai 免费注册），或你自己部署的 SaveSlot 服务器。
 
-这是 Fluxvita Corporation 做的社区插件，不是 DeepSeek 官方出品，也不代表 DeepSeek 的认可。
+这是 FluxVita Corporation 做的社区插件，不是 DeepSeek 官方出品，也不代表 DeepSeek 的认可。
 
 ## 安装
 

@@ -5,7 +5,7 @@
 - Two more skills: `start-tracking` sets up a new kind of record (find a fitting table, draft a slot in plain words, create it only after the user agrees, then record what they already said), and `progress-review` builds a review or plan on the user's records (totals from `saveslot_sql`, the period before for comparison, gaps named; it only reads). The `saveslot` skill points to both. Each skill's name and description come from its file's front matter.
 - The README and the detail pages say what the plugin does, with example prompts, the account it needs, and links to the privacy policy, the terms and support.
 - Install from GitHub (`github:fluxvita/saveslot-dsh-plugin`): the package is not on npm.
-- The publisher is named Fluxvita Corporation.
+- The publisher is named FluxVita Corporation.
 
 ## 0.2.0
 
