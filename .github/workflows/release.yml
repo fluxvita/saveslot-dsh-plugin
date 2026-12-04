@@ -2,8 +2,9 @@
 #
 # Run it from main with the input "publish". The job waits for an approval in the npm-publish
 # environment (its required reviewers decide), refuses a version npm already has, runs the same
-# checks as CI, publishes with a provenance attestation, then tags the commit and drafts the
-# GitHub release.
+# checks as CI, publishes through npm trusted publishing (no npm token is stored anywhere; the job's
+# OIDC token is traded for a short-lived one, and provenance comes with it), then tags the commit and
+# drafts the GitHub release.
 
 name: release
 
@@ -33,14 +34,13 @@ jobs:
     environment: npm-publish
     permissions:
       contents: write # the tag and the release
-      id-token: write # provenance
+      id-token: write # npm trusted publishing (OIDC), and provenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-          registry-url: https://registry.npmjs.org
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
@@ -57,10 +57,12 @@ jobs:
 
       - run: pnpm check
 
+      # npm trusted publishing, as in fluxvita/saveslot: pnpm (12.12.1 or later) trades the job's OIDC
+      # token for a short-lived npm token of this package. `setup-node` has no `registry-url`, which
+      # would write a token into `.npmrc`. The trusted publisher on npmjs.com names this repository,
+      # this workflow (release.yml) and the npm-publish environment.
       - name: Publish
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm publish --access public --no-git-checks
 
       - name: Tag and draft the release
         env:
