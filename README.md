@@ -12,6 +12,9 @@ Ask about your own numbers and progress, get reviews and plans built on your own
 - Get a review or a plan built on them: a monthly spending review against your budget, a training plan from last month's workouts.
 - Record, correct or undo entries by saying what happened.
 - Start tracking something new: ask for it, and DSH sets up the tables and fields (from one of SaveSlot's guides when one fits), then tells you what it created so you can ask for changes.
+- See how a record came to be: why a value is what it is, who changed it, what it was before, what changed this week, and what you said that it rests on.
+- See what waits for your decision (a conflict between two agents' records, a change awaiting your confirmation) and decide it.
+- Bring in data from apps and devices you connected to SaveSlot (data sources): DSH adds their tables to the slot they fit and tells you what it added, and names a source worth connecting, with the page where you connect it.
 
 Example prompts:
 
@@ -20,6 +23,8 @@ Example prompts:
 - "Give me a weekly review of my training."
 - "I want to start tracking my blood pressure."
 - "The 38 for lunch yesterday was wrong, it was 42."
+- "Why is my March rent 5,200? Who changed it?"
+- "Which of my connected apps can feed my spending slot?"
 
 ## What the plugin adds
 
@@ -84,6 +89,7 @@ Restart the profile afterwards; a running one keeps the old version.
 - **Calls fail with an authorization error.** The token was revoked or has expired. Issue a new one under a new name, such as `saveslot connect http --profile cloud --name "DSH 2"`, and replace the old value.
 - **`saveslot connect` exits with code 6.** `SAVESLOT_TOKEN` is set in that shell. Run `unset SAVESLOT_TOKEN` and try again, and keep the token only where headless DSH starts.
 - **Calls fail as unknown tools.** The server is older than saveslot 0.5. On a self-hosted server, upgrade it.
+- **DSH cannot see your data sources.** A connection limited to some slots cannot list or add them: widen it to every slot on **My agents** at https://app.saveslot.ai. A self-hosted server without data sources does not offer these tools.
 - **Is the plugin loaded?** `dsh --profile web --dump-config` shows a `# == @fluxvita/saveslot-dsh-plugin` layer with the rows `saveslot-mcp` and `saveslot-skill`.
 
 ## Requirements
@@ -96,6 +102,7 @@ DSH 0.2.x. A SaveSlot account at https://saveslot.ai, or your own SaveSlot serve
 - **Records** what you ask it to record or correct, and a new fact you mention that fits one of your tables ("lunch was 38"); its reply says in one line what it recorded, so you can have it changed or undone.
 - **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
 - **Creates new tables** when you ask to keep a new kind of record, or when what you tell it belongs in one of your slots but none of its tables fits; it then tells you the tables, fields and units it created.
+- **Adds a data source's tables** to a slot when a source you connected fits what the slot is for, and tells you afterwards what it added; it asks first when it cannot tell whether the source belongs. These tables are read-only: their rows come from the source.
 - **In group chats**, channels, meetings and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there.
 - **Deletes** in three ways: a record you say is wrong or should not exist is revoked (its history kept); "undo that" takes back one change; "forget what I told you" shows what would go and deletes it once you agree, which needs a token issued with `--scope +delete`.
 - There is no bulk delete: it removes only entries you name one by one. To clear a table or your whole account, use https://app.saveslot.ai.

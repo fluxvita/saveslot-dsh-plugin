@@ -87,6 +87,41 @@ test('every tool the skills and docs name is a tool of saveslot 0.5', async () =
   }
 })
 
+// Coverage: every tool of saveslot 0.5 is taught by a skill, so no feature the server has is left
+// out of the plugin. A tool the skills leave out on purpose is listed here with the reason; the
+// list is empty while the skills name all of them.
+const NOT_IN_SKILLS = {}
+
+test('every tool of saveslot 0.5 is named in a skill, or listed with the reason it is not', async () => {
+  const named = new Set()
+  for (const n of SKILLS) for (const name of toolNames(await read(`skill/${n}.md`))) named.add(name)
+  for (const tool of TOOLS_0_5) {
+    if (tool in NOT_IN_SKILLS) {
+      assert.ok(!named.has(tool), `${tool} is named in a skill, so it is not to be listed as left out`)
+      assert.ok(NOT_IN_SKILLS[tool].length > 20, `${tool} is left out with a reason`)
+    } else {
+      assert.ok(named.has(tool), `no skill names \`${tool}\`: teach it, or list it in NOT_IN_SKILLS with the reason`)
+    }
+  }
+  for (const tool of Object.keys(NOT_IN_SKILLS)) assert.ok(TOOLS_0_5.includes(tool), `${tool} is a 0.5 tool`)
+})
+
+test('the saveslot skill says when to use history, sources, pending items and data sources', async () => {
+  const body = await read('skill/saveslot.md')
+  assert.match(body, /`slot_definition`, change it, and hand it to `slot_change`/)
+  assert.match(body, /list the open items with `pending_list`/)
+  assert.match(body, /who changed it or what it was before \(`history_show`\)/)
+  assert.match(body, /`source_find` to search their words and files, `source_get` for one in full/)
+  assert.match(body, /with `record_upsert`, not `record_write`/)
+  // Data sources follow the server's "Connected sources" paragraph: a fitting connected source's
+  // tables go into the slot in one draft, the user told afterwards; unconnected ones are named
+  // with the page where they connect.
+  assert.match(body, /add all of its tables to that slot as linked tables in one `slot_change`/)
+  assert.match(body, /tell the user afterwards what you added/)
+  assert.match(body, /\(`connect_at`\)/)
+  for (const file of DOCS) assert.match(await read(file), /data sources|数据来源/, file)
+})
+
 test('the saveslot skill points to the two others; progress-review only reads', async () => {
   const main = await read('skill/saveslot.md')
   assert.match(main, /The `start-tracking` skill has the steps/)

@@ -13,13 +13,14 @@ Builds a review or a plan on what the user recorded in SaveSlot, with the number
 - `mcp__saveslot__slot_describe`: a table's fields and units.
 - `mcp__saveslot__record_sql`: totals, averages, counts and comparisons between periods.
 - `mcp__saveslot__record_read`: the records behind a number, when the user wants to see them.
+- `mcp__saveslot__history_changes`: what was recorded or changed in a table over the period, when the user asks what changed since they last looked.
 
 If these tools are missing, the connection is not set up: the `saveslot` skill says how to connect.
 
 ## Steps
 
 1. **Settle the period.** Take it from the user's words; without one, use the last 7 days for a weekly check-in and the current month otherwise. In `record_sql`, `saveslot_today()` is the user's today.
-2. **Find the tables** that hold what the review is about: `slot_list`, then `slot_describe` for their fields and units. If none does, say so, and offer the `start-tracking` skill.
+2. **Find the tables** that hold what the review is about: `slot_list`, then `slot_describe` for their fields and units. Linked tables, whose rows come from an app or device the user connected, count too and are read the same way. If none does, say so, and offer the `start-tracking` skill.
 3. **Compute with `record_sql`**: the period's totals or averages, the same figures for the period before, and the user's own targets or budgets when a table holds them. Report the numbers it returns rather than adding rows up yourself.
 4. **Say what the records do not cover**: days with no entries, a table that stops early. A gap is not a zero.
 5. **Advise from the records only.** One to three suggestions, each tied to a number above. For health, medication or money decisions beyond the records, suggest a professional.
