@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- The company is written FluxVita Corporation, as on its certificate of incorporation.
+- Published to npm as `@fluxvita/saveslot-dsh-plugin` (0.3.0, from `v0.3.0`, was the first version there), and from now on through the release workflow with npm trusted publishing: no npm token is stored, and each version waits for an approval in the `npm-publish` environment.
+
 ## 0.3.0
 
 - Two more skills: `start-tracking` sets up a new kind of record (find a fitting table, draft a slot in plain words, create it only after the user agrees, then record what they already said), and `progress-review` builds a review or plan on the user's records (totals from `saveslot_sql`, the period before for comparison, gaps named; it only reads). The `saveslot` skill points to both. Each skill's name and description come from its file's front matter.
