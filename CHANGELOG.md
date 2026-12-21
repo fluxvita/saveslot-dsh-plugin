@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+Teaches every tool saveslot 0.5 offers, so the plugin keeps up with what the server can do. Still needs saveslot 0.5 or later on the server.
+
+- Data sources: when the user has connected apps or devices to SaveSlot, `channel_list` shows them and `channel_tables` the tables each offers. A connected source that fits one of the user's slots has all of its tables added to that slot as linked tables in one `slot_change`, and the user is told afterwards what was added; a source worth connecting is named with the page where the user connects it. Starting to track something brings in a connected source that holds it. A connection limited to some slots cannot use data sources; the README says how to widen it.
+- How a record came to be: `history_show` (why a value is what it is, who changed it, what it was before, and which write to undo), `history_as_of` (as recorded at a past moment), `history_changes` (what changed over a period, also in progress reviews) and `source_find` / `source_get` (the user's words and files behind a record).
+- What waits for the user: `pending_list` lists the open items when the user asks what is waiting for them.
+- Changing a slot reads its whole document with `slot_definition`, changes it and hands it to `slot_change`.
+- Records fetched in a batch from another tool or service go into a table with a source key through `record_upsert`, so fetching them again adds nothing twice; a device's readings are kept as one summary per activity or day.
+- `slot_list`'s common values (categories, payees, places) are used to match the user's words.
+- A test checks that every tool of saveslot 0.5 is named in a skill, or listed with the reason it is left out.
+
 ## 0.4.0
 
 Needs saveslot 0.5 or later on the server. `https://api.saveslot.ai/mcp` runs 0.5; a self-hosted server on 0.4 answers the tools the skills now name as unknown tools, so upgrade it first.
