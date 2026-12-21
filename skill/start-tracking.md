@@ -35,7 +35,7 @@ After creating: the slot's name, its tables with their fields and units in a sho
 ## Examples
 
 - "I want to start tracking my runs."
-- "Help me keep a log of what I spend on the kids."
+- "Help me keep a log of what I spend on my car."
 - "Can SaveSlot track my blood pressure readings?"
 - "My SaveSlot is empty. Where do I start?"
 

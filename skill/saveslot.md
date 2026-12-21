@@ -16,7 +16,7 @@ SaveSlot fits any structured fact about the user's life or work that they would 
 - money: expenses, income, budgets, subscriptions, bills, savings goals
 - body and health: workouts, weight and other measurements, meals, sleep, medication schedules
 - work and projects: tasks and their status, decisions, deadlines, project progress, clients, orders
-- home and family: schedules, school notices, chores, inventories, maintenance, purchases to make
+- home and family: schedules, chores, inventories, maintenance, purchases to make
 - anything else the user already has a slot for (see `slot_list`)
 
 Use it when:
@@ -40,7 +40,7 @@ How to read so the answer is right:
 - "Today", "this week" and "this month" are the user's dates, not a guess: in `record_sql` write `saveslot_today()`; when you need the date itself and it is not in the conversation, read it with `SELECT saveslot_today()`.
 - Give the answer in your reply itself, not only in your reasoning.
 
-Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. A question about other apps or products is not about their records: answer it without reading SaveSlot. Do not record what you only inferred and the user did not say. If what decides a record is missing or contradicts itself, ask before recording.
+Do not use it for general knowledge, for facts about other people or the world, or when the user is only asking, supposing or chatting. A question about other apps or products is not about their records: answer it without reading SaveSlot. Do not record what you only inferred and the user did not say. If what decides a record is missing or contradicts itself, ask before recording. Nothing about a child under 14 is recorded either (their body, health, school or schedule): SaveSlot's service in mainland China does not take children's personal information, so say it is not kept here and do not write it.
 
 DSH's chat renders text between two `$` signs as math, so write amounts with the currency code (`USD 6`, `6 USD`), not with `$`.
 

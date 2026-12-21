@@ -133,6 +133,14 @@ test('the skill keeps the rules the cross-platform runs showed are needed', asyn
   assert.match(body, /only once they agree to that range, `deletion_apply`/)
 })
 
+test('the skill records nothing about a child under 14, and no example is about children', async () => {
+  assert.match(await read('skill/saveslot.md'), /Nothing about a child under 14 is recorded either/)
+  for (const file of [...SKILLS.map((n) => `skill/${n}.md`), ...DOCS]) {
+    const body = (await read(file)).replace(/Nothing about a child under 14 is recorded either[^\n]*/, '')
+    assert.doesNotMatch(body, /\b(kids?|child|children|school)\b|孩子|儿童|小孩|学校/i, file)
+  }
+})
+
 test('the docs say a self-hosted server needs saveslot 0.5, and keep the token out of the login shell', async () => {
   for (const file of ['skill/saveslot.md', ...DOCS]) {
     assert.match(await read(file), /saveslot 0\.5 (or later|或更新)/, file)

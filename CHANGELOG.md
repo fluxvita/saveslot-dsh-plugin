@@ -9,6 +9,7 @@ Needs saveslot 0.5 or later on the server. `https://api.saveslot.ai/mcp` runs 0.
 - Deleting comes in three kinds: a wrong record is revoked, only when the user names it in their own message (an OK to a list the agent showed does not count); "undo that change" uses `record_undo`; "forget what I told you" previews with `deletion_preview` and deletes with `deletion_apply` once the user agrees to the range, which needs a token issued with `--scope +delete`. Still no bulk delete.
 - Items waiting for the user (conflicts, changes awaiting confirmation) are told to them and resolved as they decide.
 - "If you are unsure whether they want something recorded, ask" is narrowed to what the server's rules say: ask when what decides the record is missing or contradicts itself.
+- Nothing about a child under 14 is recorded (their body, health, school or schedule): SaveSlot's service in mainland China does not take children's personal information, so the skill says it is not kept here and writes nothing. The examples about children are gone.
 - Connecting: when issuing a token again, use a new name (a revoked connection's name stays taken). For headless DSH, set `SAVESLOT_TOKEN` only for the command that starts it, not in the login shell, where saveslot 0.5's `connect` and other user-only commands refuse with exit code 6; Troubleshooting has that case. The console page is **My agents**.
 
 ## 0.3.1
