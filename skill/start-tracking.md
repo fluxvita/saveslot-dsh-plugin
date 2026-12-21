@@ -5,34 +5,37 @@ description: Start keeping a new kind of record in the user's SaveSlot, such as 
 
 # Start tracking something new
 
-Sets up a place in SaveSlot for a new kind of record, with the user's agreement, so every agent they use can record and answer from it.
+Sets up a place in SaveSlot for a new kind of record the user asked to keep, so every agent they use can record and answer from it.
 
 ## Tools
 
-- `mcp__saveslot__saveslot_catalog`: the slots and tables the user already has.
-- `mcp__saveslot__saveslot_schema_draft`: create the new slot once the user agrees.
-- `mcp__saveslot__saveslot_write`: record the first entries the user gave, after the slot exists.
+- `mcp__saveslot__slot_list`: the slots and tables the user already has.
+- `mcp__saveslot__skill_read`: SaveSlot's guides to keeping a kind of record; with an `id`, one guide.
+- `mcp__saveslot__slot_create`: create the new slot.
+- `mcp__saveslot__slot_change`: add a table to a slot the user already has.
+- `mcp__saveslot__record_write`: record the first entries the user gave, after the slot exists.
 
 If these tools are missing, the connection is not set up: the `saveslot` skill says how to connect.
 
 ## Steps
 
-1. **Look first.** Read the user's slots with `saveslot_catalog`. If an existing table already fits, say which one, and record there; nothing new is needed.
-2. **Draft it small.** Propose one slot with the fewest tables that hold what the user described: for each table, its fields, each field's type and unit (kg, minutes, the currency they used), and which fields every record needs. Name things in the user's words. Ask only about what changes the shape, such as one currency or several, or sets and reps as well as weight.
-3. **Show it in plain words**, a short list of tables and fields, and ask whether to create it.
-4. **Create it only after the user agrees**, with `saveslot_schema_draft`. Change the draft as they ask and show it again before creating.
-5. **Record what they already said.** If the user gave entries while asking ("I spent 38 on lunch, start tracking my food spending"), record them once the slot exists, and say in one line what you recorded.
+1. **Look first.** Read the user's slots with `slot_list`. If an existing table already fits, say which one, and record there; nothing new is needed. If a slot of theirs fits but none of its tables does, add the table with `slot_change` and record there.
+2. **Settle that they asked for it.** Create a slot when the user asks for one or to keep records of something no slot fits, not on a mention, a question or a supposition. If you are unsure they asked, ask. If they only ask whether SaveSlot can keep such a record, say yes and what it would hold, and create it once they want it.
+3. **Find a guide.** List SaveSlot's guides with `skill_read` and read the one that fits (`skill_read` with its `id`); create what it describes. Only when none fits, draft the smallest slot yourself: one slot with the fewest tables that hold what the user described, each field's type and unit (kg, min, the currency they used), a one-sentence description of what it records and not, and the time zone (ask if you do not know it; do not guess). Name things in the user's words.
+4. **Create it** with `slot_create`. It takes effect at once. Show a plan before creating only when the user asks to see one.
+5. **Record what they already said.** If the user gave entries while asking ("I spent 38 on lunch, start tracking my food spending"), record them with `record_write` now that the slot exists.
+6. **Say what was created**: the slot's name, its tables, fields and units, so they can ask for changes, and the entries you recorded.
 
-When the connection cannot create slots (the tool says so), tell the user: only a connection that can see every slot can create one.
+When the connection cannot create slots (the tool is missing or refuses for a missing permission), tell the user: creating a slot needs a connection that can see every slot and has the permission to create slots; they can widen the slots this connection sees on **My agents** at https://app.saveslot.ai, or issue a new token.
 
 ## Output
 
-The draft as a short list, then the question whether to create it. After creating: the slot's name, its tables in one line, and an example of how to record in it ("tell me 'ran 5 km in 28 minutes'").
+After creating: the slot's name, its tables with their fields and units in a short list, what you recorded, and an example of how to record in it ("tell me 'ran 5 km in 28 minutes'"). Changes they ask for after that go through `slot_change`.
 
 ## Examples
 
 - "I want to start tracking my runs."
-- "Help me keep a log of what I spend on the kids."
+- "Help me keep a log of what I spend on my car."
 - "Can SaveSlot track my blood pressure readings?"
 - "My SaveSlot is empty. Where do I start?"
 

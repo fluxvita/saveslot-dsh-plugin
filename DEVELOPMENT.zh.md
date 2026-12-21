@@ -23,6 +23,8 @@ MCP 那一行发送 `Authorization: Bearer <令牌>`。有凭据服务的 profil
 
 技能说明什么时候适合用 SaveSlot，不催模型去用：不写 always、must、prefer、「回答前先查」，不提别的工具，用户没说出口的不记。`test/plugin.test.mjs` 会检查这些词。
 
+技能和文档里写的是 saveslot 0.5 的 MCP 工具名（`slot_list`、`record_write` 等）。测试还会检查写到的每个工具都在 `TOOLS_0_5`（saveslot 0.5 的工具列表）里：saveslot 改名或加工具时，把这份列表和技能一起改，这样旧名字在这里就报错，不会等到用户聊天时才失败。
+
 ## 准备
 
 Node 24（`.nvmrc`）和 pnpm（`package.json` 的 `packageManager`；`corepack enable` 即可）。
