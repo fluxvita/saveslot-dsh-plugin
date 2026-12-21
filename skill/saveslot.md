@@ -35,7 +35,7 @@ Use it when:
 
 How to read so the answer is right:
 
-- Rows come from `record_read`; totals, averages, counts, joins and time windows from `record_sql`: report the number it returns rather than adding rows up yourself.
+- Rows, such as the latest few entries, come from `record_read` (ordered by time, with a limit); totals, averages, counts, joins and time windows from `record_sql`: report the number it returns rather than adding rows up yourself.
 - Text values match exactly, case included: before filtering on a text field such as a category, check which values the table holds (`slot_describe`, or a `record_read` without that filter). When a filter returns nothing, check the filter before saying there are no records.
 - "Today", "this week" and "this month" are the user's dates, not a guess: in `record_sql` write `saveslot_today()`; when you need the date itself and it is not in the conversation, read it with `SELECT saveslot_today()`.
 - Give the answer in your reply itself, not only in your reasoning.
