@@ -23,6 +23,8 @@ The MCP row sends `Authorization: Bearer <token>`. Profiles with a credentials s
 
 The skill describes when SaveSlot fits; it does not press the model to use it. No "always", "must", "prefer" or "before you answer", no mention of other tools, and nothing recorded that the user did not say. `test/plugin.test.mjs` checks these words.
 
+The skills and docs name saveslot 0.5's MCP tools (`slot_list`, `record_write` …). The test also checks that every tool they name is in `TOOLS_0_5`, the tool list of saveslot 0.5: when saveslot renames or adds a tool, update that list with the skills, so a stale name fails here rather than in a user's chat.
+
 ## Setup
 
 Node 24 (`.nvmrc`) and pnpm (`packageManager` in `package.json`; `corepack enable` provides it).

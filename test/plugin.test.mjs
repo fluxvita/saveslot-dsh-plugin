@@ -48,20 +48,57 @@ test('the provider returns each skill body from its file in skill/', async () =>
   }
 })
 
-test('the saveslot skill points to the two others, which use only the SaveSlot tools', async () => {
+// The MCP tools of saveslot 0.5 (0.5.1 on api.saveslot.ai), as `tools/list` gives them to a
+// connection with every permission. `deletion_apply` is listed only with "Delete records", and
+// `channel_list`/`channel_tables` only where data sources are configured. `record_lookup` is held
+// back in 0.5 and listed to no connection.
+const TOOLS_0_5 = [
+  'slot_list', 'slot_describe', 'slot_definition',
+  'record_read', 'record_sql',
+  'history_show', 'history_as_of', 'history_changes',
+  'source_find', 'source_get',
+  'pending_list', 'pending_show',
+  'deletion_preview', 'deletion_apply',
+  'record_write', 'record_undo', 'record_upsert',
+  'pending_resolve',
+  'slot_create', 'slot_change',
+  'channel_list', 'channel_tables',
+  'skill_read',
+]
+const DOCS = ['README.md', 'README.zh.md', 'docs/DETAIL.md', 'docs/DETAIL.zh.md']
+
+/** The tool names a text spells out in backticks: `mcp__saveslot__x`, or a bare `group_action`. */
+function toolNames(text) {
+  const names = new Set()
+  for (const m of text.matchAll(/`mcp__saveslot__(\w+)`/g)) names.add(m[1])
+  const groups = 'slot|record|history|source|pending|deletion|channel|skill|artifact|saveslot'
+  for (const m of text.matchAll(new RegExp(`\`((?:${groups})_\\w+)\``, 'g'))) names.add(m[1])
+  return names
+}
+
+test('every tool the skills and docs name is a tool of saveslot 0.5', async () => {
+  for (const file of [...SKILLS.map((n) => `skill/${n}.md`), ...DOCS]) {
+    const body = await read(file)
+    const names = toolNames(body)
+    if (file.startsWith('skill/')) assert.ok(names.size > 0, `${file} names its tools`)
+    for (const name of names) assert.ok(TOOLS_0_5.includes(name), `${file} names \`${name}\`, not a 0.5 tool`)
+    // The 0.4 names are gone, `saveslot_*` with them; `saveslot_today()` is SQL, not a tool.
+    assert.doesNotMatch(body.replaceAll('saveslot_today()', ''), /(?<!\w)saveslot_[a-z]/, file)
+  }
+})
+
+test('the saveslot skill points to the two others; progress-review only reads', async () => {
   const main = await read('skill/saveslot.md')
   assert.match(main, /The `start-tracking` skill has the steps/)
   assert.match(main, /The `progress-review` skill has the steps/)
   const tracking = await read('skill/start-tracking.md')
-  assert.match(tracking, /Create it only after the user agrees/)
+  assert.match(tracking, /Create a slot when the user asks for one/)
+  assert.match(tracking, /`skill_read`/)
+  assert.match(tracking, /If you are unsure they asked, ask/)
   const review = await read('skill/progress-review.md')
   assert.match(review, /It only reads: nothing is recorded or changed/)
-  assert.doesNotMatch(review, /saveslot_write|saveslot_schema_draft/)
-  for (const body of [tracking, review]) {
-    for (const tool of body.matchAll(/`(?:mcp__saveslot__)?(saveslot_\w+)`/g)) {
-      assert.match(tool[1], /^saveslot_(catalog|schema_draft|write|sql|query)$/)
-    }
-  }
+  const writes = TOOLS_0_5.filter((t) => !/^(slot_list|slot_describe|slot_definition|record_read|record_sql|history_\w+|source_\w+|pending_list|pending_show|deletion_preview|channel_\w+|skill_read)$/.test(t))
+  for (const name of toolNames(review)) assert.ok(!writes.includes(name), `progress-review names ${name}`)
 })
 
 test('the skill states when to use SaveSlot without pressing the model', async () => {
@@ -89,6 +126,24 @@ test('the skill keeps the rules the cross-platform runs showed are needed', asyn
   // A fact the user mentions is recorded without asking first; shared conversations only on request.
   assert.match(body, /Record it without asking first/)
   assert.match(body, /use SaveSlot only when the user asks for it there/)
+  // Revoking takes the user's own naming (R5); deleting comes in three kinds.
+  assert.match(body, /an OK to a list you showed them is not/)
+  assert.match(body, /`record_undo`/)
+  assert.match(body, /`deletion_preview` \(it only reads\)/)
+  assert.match(body, /only once they agree to that range, `deletion_apply`/)
+})
+
+test('the docs say a self-hosted server needs saveslot 0.5, and keep the token out of the login shell', async () => {
+  for (const file of ['skill/saveslot.md', ...DOCS]) {
+    assert.match(await read(file), /saveslot 0\.5 (or later|或更新)/, file)
+  }
+  for (const file of DOCS) {
+    const body = await read(file)
+    assert.doesNotMatch(body, /export `?SAVESLOT_TOKEN/, file)
+    assert.match(body, /SAVESLOT_TOKEN="\$\(cat [^)]+\)" dsh headless/, file)
+    assert.match(body, /\*\*My agents\*\*/, file)
+    assert.doesNotMatch(body, /Agents page|Agent 页面/, file)
+  }
 })
 
 test('the bundle patch mounts this package and the SaveSlot MCP server', async () => {
